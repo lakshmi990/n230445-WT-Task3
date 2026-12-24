@@ -1,3 +1,106 @@
+/* ===== PREMIUM CANteen THEME ===== */
+
+:root {
+    --primary: #e87535;
+    --primary-dark: #bd4e20;
+    --secondary: #f7bd91;
+    --background: #fff4e9;
+    --surface: #ffffff;
+    --text: #35251e;
+    --muted: #806d62;
+    --border: #f0d8c6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #ffe0c7 0%, transparent 35%),
+        radial-gradient(circle at 90% 70%, #ffdfca 0%, transparent 30%),
+        linear-gradient(135deg, #fff8f0, #fce8d8, #fff4e9);
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Main headings */
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+h3, h4 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* Navigation */
+nav a {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* Cards */
+.card,
+section,
+.food-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover,
+.food-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(160, 82, 38, 0.12);
+}
+
+/* Buttons */
+button {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f28a4b, #d95c2b);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(217, 92, 43, 0.25);
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection colour */
+::selection {
+    background: #f7bd91;
+    color: #35251e;
+}
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
