@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brenny | Interactive JavaScript Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-mark">B</span>
+    <span>Brenny<small>INTERACTIVE JS LAB</small></span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+  <nav id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#variables">Variables & Scope</a>
+    <a href="#functions">Functions</a>
+    <a href="#events">Events</a>
+    <a href="#triggers">Event Triggers</a>
+    <a href="#popups">Popup Boxes</a>
+    <a href="#canteen">Food & Cart</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero section" id="home">
+  <div class="hero-copy">
+    <span class="eyebrow">WT LAB TASK – 03</span>
+    <h1>Learn JavaScript.<br><em>Build something real.</em></h1>
+    <p>
+      A campus canteen ordering application demonstrating
+      JavaScript variables, functions, events, event handling
+      and popup boxes.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#variables">Explore JavaScript Lab</a>
+      <a class="btn secondary" href="#canteen">Open Canteen Menu</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-top">
+      <span>LIVE LAB</span>
+      <span>●</span>
+    </div>
+    <div class="hero-symbol">JS</div>
+    <h2>Interactive JavaScript</h2>
+    <p>Concepts · Practical demos · Mini application</p>
+    <div class="hero-stats">
+      <div><strong>05</strong><span>Modules</span></div>
+      <div><strong>07</strong><span>Sections</span></div>
+      <div><strong>01</strong><span>Project</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section intro-strip">
+  <div>
+    <span class="eyebrow">PROJECT OBJECTIVE</span>
+    <h2>One page. Seven sections. Real interactions.</h2>
+  </div>
+  <p>
+    Explore each concept, run its demonstration buttons,
+    and use the integrated food menu and shopping cart.
+  </p>
+</section>
+
+<!-- MODULE 1 -->
+<section class="section content-section" id="variables">
+  <div class="section-heading">
+    <span class="eyebrow">MODULE 1</span>
+    <h2>JavaScript Variables & Scope</h2>
+    <p>Variables store data. Scope determines where that data can be accessed.</p>
+  </div>
+
+  <div class="concept-grid">
+    <article class="concept-card">
+      <span class="tag">01 · VARIABLES</span>
+      <h3>var, let and const</h3>
+      <p><b>var:</b> Function-scoped and can be reassigned.</p>
+      <p><b>let:</b> Block-scoped and can be reassigned.</p>
+      <p><b>const:</b> Block-scoped and cannot be reassigned.</p>
+      <pre><code>var canteenName = "Brenny";
+let cartItems = 5;
+const gstRate = 5;</code></pre>
+    </article>
+
+    <article class="concept-card">
+      <span class="tag">02 · SCOPE</span>
+      <h3>Types of Scope</h3>
+      <p><b>Global:</b> Declared outside functions.</p>
+      <p><b>Function:</b> Variables inside a function.</p>
+      <p><b>Block:</b> Variables inside { }.</p>
+      <p><b>Lexical:</b> Inner functions access outer variables.</p>
+      <pre><code>function cart() {
+  let total = 500;
+  function displayTotal() {
+    console.log(total);
+  }
+  displayTotal();
+}</code></pre>
+    </article>
+  </div>
+
+  <div class="demo-panel">
+    <div>
+      <span class="tag">PRACTICAL ACTIVITY</span>
+      <h3>Explore Variable Scope</h3>
+      <p>Demonstration of JavaScript variables and scope.</p>
+    </div>
+    <button class="btn primary" id="scopeBtn">Explore Variable Scope</button>
+  </div>
+
+  <div class="output" id="scopeOutput">
+    Results will appear here.
+  </div>
+</section>
+
+<!-- MODULE 2 -->
+<section class="section content-section alt" id="functions">
+  <div class="section-heading">
+    <span class="eyebrow">MODULE 2</span>
+    <h2>JavaScript Functions</h2>
+    <p>A function is a reusable block of code designed to perform a task.</p>
+  </div>
+
+  <div class="concept-grid three">
+
+    <article class="concept-card">
+      <h3>Function Declaration</h3>
+      <p>Named function used to calculate item subtotal.</p>
+      <pre><code>function calculateTotal(price, qty) {
+  return price * qty;
+}</code></pre>
+      <button class="btn small demo-function" data-demo="declaration">Execute Function</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>Function Expression</h3>
+      <p>A function assigned to a variable.</p>
+      <pre><code>const calculateGST = function(amount) {
+  return amount * 0.05;
+};</code></pre>
+      <button class="btn small demo-function" data-demo="expression">Execute Function</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>Arrow Function</h3>
+      <pre><code>const discount = amount =>
+  amount * 0.10;</code></pre>
+      <button class="btn small demo-function" data-demo="arrow">Execute Function</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>Anonymous Function</h3>
+      <pre><code>button.addEventListener("click",
+  function() {
+    console.log("Clicked");
+  });</code></pre>
+      <button class="btn small demo-function" data-demo="anonymous">Execute Function</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>IIFE</h3>
+      <pre><code>(function() {
+  console.log("App initialized");
+})();</code></pre>
+      <button class="btn small demo-function" data-demo="iife">Execute Function</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>Parameters & Return Values</h3>
+      <pre><code>function welcome() {
+  console.log("Welcome!");
+}</code></pre>
+      <button class="btn small" id="parameterBtn">Test Parameters</button>
+    </article>
+
+  </div>
+
+  <div class="output" id="functionOutput">
+    Click a function demonstration button.
+  </div>
+</section>
+
+<!-- MODULE 3 -->
+<section class="section content-section" id="events">
+  <div class="section-heading">
+    <span class="eyebrow">MODULE 3</span>
+    <h2>JavaScript Events</h2>
+    <p>Events are browser-detected actions such as clicks, typing and form submission.</p>
+  </div>
+
+  <div class="concept-grid">
+
+    <article class="concept-card">
+      <h3>Mouse Events</h3>
+      <p>click, dblclick, mouseover, mouseout, mousedown, mouseup, mousemove</p>
+      <button class="event-playground" id="mouseDemo">
+        Move, click or double-click me
+      </button>
+    </article>
+
+    <article class="concept-card">
+      <h3>Keyboard Events</h3>
+      <p>keydown and keyup</p>
+      <input id="keyboardInput" class="field" placeholder="Type here">
+      <p id="keyboardResult">Keyboard result appears here.</p>
+    </article>
+
+    <article class="concept-card">
+      <h3>Form Events</h3>
+      <form id="eventForm">
+        <input id="eventName" class="field" placeholder="Enter your name">
+        <select id="eventCategory" class="field">
+          <option value="">Choose category</option>
+          <option>Breakfast</option>
+          <option>Lunch</option>
+          <option>Snacks</option>
+        </select>
+        <button class="btn small" type="submit">Test Form Submit</button>
+      </form>
+      <p id="formResult">Form results appear here.</p>
+    </article>
+
+    <article class="concept-card">
+      <h3>Window & Document Events</h3>
+      <p>load, DOMContentLoaded, resize and scroll</p>
+      <p id="windowResult">Resize or scroll this page to test.</p>
+    </article>
+
+  </div>
+
+  <div class="demo-panel">
+    <div>
+      <h3>Test Event Groups</h3>
+      <p>Run the event demonstrations.</p>
+    </div>
+    <button class="btn primary" id="eventTestBtn">Test Events</button>
+  </div>
+
+  <div class="output" id="eventOutput">Event results appear here.</div>
+</section>
+
+<!-- MODULE 4 -->
+<section class="section content-section alt" id="triggers">
+  <div class="section-heading">
+    <span class="eyebrow">MODULE 4</span>
+    <h2>JavaScript Event Triggers & Handling</h2>
+    <p>Event handling connects JavaScript functions to browser events.</p>
+  </div>
+
+  <div class="concept-grid">
+
+    <article class="concept-card">
+      <h3>Inline Event Handling</h3>
+      <pre><code>&lt;button onclick="showMessage()"&gt;</code></pre>
+      <button class="btn small" onclick="inlineDemo()">Trigger Inline Event</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>DOM Event Property</h3>
+      <pre><code>button.onclick = function() {
+  console.log("Clicked");
+};</code></pre>
+      <button class="btn small" id="domPropertyBtn">Trigger DOM Property</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>addEventListener()</h3>
+      <button class="btn small" id="listenerBtn">Trigger Event Listener</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>removeEventListener()</h3>
+      <button class="btn small" id="removeListenerBtn">Remove Event Listener</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>click() Method</h3>
+      <button class="btn small" id="autoAddBtn">Auto Add to Cart</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>dispatchEvent() & CustomEvent</h3>
+      <button class="btn small" id="dispatchBtn">Trigger Custom Cart Event</button>
+      <button class="btn small secondary" id="customEventBtn">Generate Custom Event</button>
+    </article>
+
+  </div>
+
+  <div class="output" id="triggerOutput">Event results appear here.</div>
+</section>
+
+<!-- MODULE 5 -->
+<section class="section content-section" id="popups">
+  <div class="section-heading">
+    <span class="eyebrow">MODULE 5</span>
+    <h2>JavaScript Popup Boxes</h2>
+    <p>Browser dialog boxes display messages, request confirmation or collect input.</p>
+  </div>
+
+  <div class="concept-grid three">
+
+    <article class="concept-card">
+      <h3>Alert Box</h3>
+      <p>Displays a message with an OK button.</p>
+      <button class="btn small" id="alertBtn">Alert Box</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>Confirm Box</h3>
+      <p>Displays OK and Cancel buttons.</p>
+      <button class="btn small" id="confirmBtn">Confirm Order</button>
+    </article>
+
+    <article class="concept-card">
+      <h3>Prompt Box</h3>
+      <p>Requests input from the user.</p>
+      <button class="btn small" id="promptBtn">Enter Customer Name</button>
+    </article>
+
+  </div>
+
+  <div class="output" id="popupOutput">Popup results appear here.</div>
+</section>
+
+<!-- FOOD MENU AND CART -->
+<section class="section content-section alt" id="canteen">
+  <div class="section-heading">
+    <span class="eyebrow">MINI APPLICATION</span>
+    <h2>Food Menu & Shopping Cart</h2>
+    <p>Choose food, manage quantities, calculate GST and discount, and place your order.</p>
+  </div>
+
+  <div class="canteen-toolbar">
+    <input class="field search-field" id="foodSearch" placeholder="Search food items...">
+    <select class="field category-filter" id="foodCategory">
+      <option value="all">All categories</option>
+      <option value="meal">Meals</option>
+      <option value="breakfast">Breakfast</option>
+      <option value="snack">Snacks</option>
+      <option value="drink">Drinks</option>
+    </select>
+  </div>
+
+  <div class="shop-layout">
+    <div class="food-grid" id="foodGrid"></div>
+
+    <aside class="cart-card" id="cart">
+      <div class="cart-heading">
+        <h3>Shopping Cart <span id="cartCount" class="count">0</span></h3>
+        <span>🛒</span>
+      </div>
+
+      <div id="cartItems" class="cart-items">
+        <p class="empty-cart">Your cart is empty.</p>
+      </div>
+
+      <div class="bill">
+        <div><span>Subtotal</span><b id="subtotal">₹0.00</b></div>
+        <div><span>Discount (10%)</span><b id="discount">−₹0.00</b></div>
+        <div><span>GST (5%)</span><b id="gst">₹0.00</b></div>
+        <div class="grand-total"><span>Final Bill</span><b id="finalTotal">₹0.00</b></div>
+      </div>
+
+      <button class="btn primary checkout-btn" id="checkoutBtn">Place Order</button>
+      <p class="hint">Discount is calculated before GST.</p>
+      <div id="orderMessage" class="order-message"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="section devtools">
+  <h2>Browser Developer Tools</h2>
+  <p>Open Chrome Developer Tools using Ctrl + Shift + I.</p>
+  <ol>
+    <li>Open the Console tab.</li>
+    <li>Execute JavaScript statements.</li>
+    <li>Use console.log() to inspect variables.</li>
+    <li>Observe errors and debug your application.</li>
+    <li>Use Sources to inspect script.js and set breakpoints.</li>
+  </ol>
+  <p><b>GitHub submission:</b> Create a public repository named Interactive-JS-Lab and upload your three files.</p>
+</section>
+
+</main>
+
+<footer>
+  <h3>Brenny</h3>
+  <p>WT LAB TASK – 03 · Campus Canteen Ordering System</p>
+</footer>
+
+</body>
+</html>
