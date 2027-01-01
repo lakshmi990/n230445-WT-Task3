@@ -589,3 +589,63 @@ document.querySelectorAll("#mainNav a").forEach(link => {
     document.getElementById("mainNav").classList.remove("open");
   });
 });
+
+/* Minimal Particles Background */
+
+particlesJS("particles-js", {
+    particles: {
+        number: {
+            value: 35,
+            density: {
+                enable: true,
+                value_area: 1000
+            }
+        },
+
+        color: {
+            value: "#e58b43"
+        },
+
+        shape: {
+            type: "circle"
+        },
+
+        opacity: {
+            value: 0.35,
+            random: true
+        },
+
+        size: {
+            value: 2,
+            random: true
+        },
+
+        line_linked: {
+            enable: false
+        },
+
+        move: {
+            enable: true,
+            speed: 0.7,
+            direction: "none",
+            random: true,
+            straight: false,
+            out_mode: "out"
+        }
+    },
+
+    interactivity: {
+        detect_on: "canvas",
+        events: {
+            onhover: {
+                enable: false
+            },
+            onclick: {
+                enable: false
+            },
+            resize: true
+        }
+    },
+
+    retina_detect: true
+});

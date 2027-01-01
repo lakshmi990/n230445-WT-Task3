@@ -775,3 +775,41 @@ button:hover,
 .blog-card:hover img {
     transform: scale(1.08);
 }
+/* Overall box hover animation */
+.menu-card,
+.gallery-item,
+.blog-card,
+.cart-item,
+.catering-card,
+.about-card,
+.contact-card {
+    position: relative;
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+    border: 1px solid rgba(229, 139, 67, 0.15);
+    border-radius: 12px;
+}
+/* Minimal moving particle background */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Keep website content above particles */
+body {
+    position: relative;
+    background-color: #171717;
+}
+
+nav,
+section,
+footer {
+    position: relative;
+    z-index: 1;
+}
