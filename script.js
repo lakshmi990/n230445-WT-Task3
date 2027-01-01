@@ -2,6 +2,24 @@
 // Brenny – Interactive JavaScript Lab
 
 // GLOBAL VARIABLES
+const typewriter = new Typewriter('#typewriter', {
+  loop: true,
+  delay: 75,
+  deleteSpeed: 50
+});
+typewriter.typeString('Welcome to Brenny Campus Canteen!')
+  .pauseFor(1500)
+  .deleteAll()
+  .typeString('Explore the Food Menu.')
+  .pauseFor(1500)
+  .deleteAll()
+  .typeString('Taste the delicious meals.')
+  .pauseFor(1500)
+  .deleteAll()
+  .typeString('Fresh juices and snacks await you.')
+  .pauseFor(1500)
+  .deleteAll()
+  .start();
 const canteenName = "Brenny Campus Canteen";
 const gstRate = 5;
 let cartItems = 0;
